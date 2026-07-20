@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+*.env
+.env
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# MLflow / modelos
+mlruns/
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+# Datos
+*.csv
+*.parquet
+!docker/postgres/init.sql
+
+# Sistema
+.DS_Store
+*.log
+
+# IDEs
+.vscode/
+.idea/

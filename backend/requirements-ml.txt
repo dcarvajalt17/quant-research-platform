@@ -1,0 +1,5 @@
+# Dependencias pesadas de Deep Learning - SOLO se instalan en la imagen del worker
+# (ver docker/worker.Dockerfile). La API nunca las necesita en runtime.
+torch==2.5.0
+tensorflow==2.17.0
+prophet==1.1.6
