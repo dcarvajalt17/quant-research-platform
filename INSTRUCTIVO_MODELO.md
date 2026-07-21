@@ -65,6 +65,35 @@ en percentil alto).
 
 ---
 
+## 3.1. Sentimiento de noticias (nuevo)
+
+Además de los indicadores técnicos, el sistema puede incorporar sentimiento
+de noticias como feature adicional. **No usa un solo método** — combina dos
+analizadores porque cada uno tiene un punto ciego distinto:
+
+| Analizador | Bueno para | Se le escapa |
+|---|---|---|
+| **Loughran-McDonald** | Lenguaje financiero formal (reportes 10-K, "impairment", "going concern", "litigation") | Titulares periodísticos informales ("soars", "beat estimates") |
+| **VADER** | Titulares informales de prensa ("stock soars", "shares plunge") | Matices financieros formales específicos del dominio |
+
+El `CompositeSentimentAnalyzer` combina ambos ponderando por la **confianza**
+de cada uno en ese texto particular — si ninguno reconoce nada, el resultado
+es honestamente "sin señal" (polaridad 0, confianza 0), no un número inventado.
+
+De cada ventana de noticias se derivan tres features: `sentiment_score_mean`
+(tono promedio ponderado), `sentiment_score_momentum` (si el tono mejora o
+empeora), y `news_volume` (un pico de noticias es información en sí mismo,
+más allá de su tono).
+
+**Limitación honesta:** el recolector de noticias (`RSSNewsCollector`) usa
+feeds RSS públicos, que solo exponen noticias recientes (24-72h típicamente)
+— no hay forma de pedir un histórico arbitrario sin una API de noticias con
+licencia. Para investigación con historia de sentimiento larga, se necesita
+un proveedor de pago. Redes sociales (Twitter/X, Reddit) no están conectadas
+todavía — seguirían el mismo patrón (`NewsCollectorPort`) si se agregan.
+
+---
+
 ## 4. Los modelos disponibles
 
 Todos implementan la misma interfaz (`BaseModel`), lo que significa que son
