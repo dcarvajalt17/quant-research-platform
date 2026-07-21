@@ -1,0 +1,428 @@
+/* ============================================================
+   Quant Research Platform — Design Tokens
+   Dirección: instrumento de terminal cuantitativa, no "app bonita".
+   Densidad alta, tipografía monoespaciada para todo dato numérico,
+   paleta fría y disciplinada.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+:root {
+  /* Color */
+  --color-ink: #10161f;
+  --color-ink-raised: #161d29;
+  --color-paper: #e7eaee;
+  --color-paper-dim: #aab3bf;
+  --color-steel: #57687a;
+  --color-steel-line: rgba(87, 104, 122, 0.35);
+  --color-signal-up: #2fbf71;
+  --color-signal-up-dim: rgba(47, 191, 113, 0.14);
+  --color-signal-down: #e5484d;
+  --color-signal-down-dim: rgba(229, 72, 77, 0.14);
+  --color-amber: #d9a441;
+  --color-amber-dim: rgba(217, 164, 65, 0.12);
+
+  /* Type */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+
+  /* Layout */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-amber-dim);
+  color: var(--color-paper);
+}
+
+/* Respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Foco visible siempre (accesibilidad) */
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Shell de aplicación
+   ============================================================ */
+
+.app-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-steel-line);
+}
+
+.app-brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.app-brand__mark {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-amber);
+  border: 1px solid var(--color-amber);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  letter-spacing: 0.06em;
+}
+
+.app-brand__name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.app-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-steel);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-main {
+  flex: 1;
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+/* ============================================================
+   Panel (contenedor plano, sin sombras, borde hairline)
+   ============================================================ */
+
+.panel {
+  border: 1px solid var(--color-steel-line);
+  border-radius: var(--radius-md);
+  background: var(--color-ink-raised);
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.panel__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.panel__title {
+  font-size: 15px;
+  color: var(--color-paper);
+}
+
+.panel__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+}
+
+/* ============================================================
+   Disclaimer
+   ============================================================ */
+
+.disclaimer {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  border: 1px solid rgba(217, 164, 65, 0.4);
+  background: var(--color-amber-dim);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.disclaimer__icon {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-amber);
+  border: 1px solid var(--color-amber);
+  border-radius: var(--radius-sm);
+  padding: 1px 5px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.disclaimer__text {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-paper-dim);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Formulario de consulta
+   ============================================================ */
+
+.query-form {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.query-form input {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--color-ink);
+  border: 1px solid var(--color-steel-line);
+  color: var(--color-paper);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  width: 110px;
+}
+
+.query-form input:hover {
+  border-color: var(--color-steel);
+}
+
+.query-form input::placeholder {
+  color: var(--color-steel);
+}
+
+.query-form button {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-paper);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  transition: opacity 120ms ease;
+}
+
+.query-form button:hover {
+  opacity: 0.85;
+}
+
+.query-form button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Distribución de escenarios (barras)
+   ============================================================ */
+
+.scenario-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 56px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 6px 0;
+}
+
+.scenario-row__label {
+  font-size: 12px;
+  color: var(--color-paper-dim);
+}
+
+.scenario-row__track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.scenario-row__fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.scenario-row__fill--up { background: var(--color-signal-up); }
+.scenario-row__fill--down { background: var(--color-signal-down); }
+.scenario-row__fill--sideways { background: var(--color-steel); }
+
+.scenario-row__value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: right;
+}
+
+/* ============================================================
+   Medidor de confianza — regla graduada (elemento de firma)
+   ============================================================ */
+
+.confidence-meter {
+  margin-top: var(--space-4);
+}
+
+.confidence-meter__label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-steel);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.confidence-meter__scale {
+  position: relative;
+  height: 28px;
+  border-left: 1px solid var(--color-steel-line);
+  border-right: 1px solid var(--color-steel-line);
+}
+
+.confidence-meter__ticks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.confidence-meter__tick {
+  width: 1px;
+  background: var(--color-steel-line);
+  height: 100%;
+}
+
+.confidence-meter__tick--major {
+  background: var(--color-steel);
+}
+
+.confidence-meter__needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-amber);
+  transform: translateX(-1px);
+}
+
+.confidence-meter__needle::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  background: var(--color-amber);
+  border-radius: 50%;
+}
+
+.confidence-warning {
+  margin-top: var(--space-3);
+  font-size: 12px;
+  color: var(--color-amber);
+  display: flex;
+  gap: 6px;
+}
+
+/* ============================================================
+   Variables SHAP
+   ============================================================ */
+
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.feature-list__row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--color-steel-line);
+  font-size: 12.5px;
+}
+
+.feature-list__row:last-child {
+  border-bottom: none;
+}
+
+.feature-list__name {
+  color: var(--color-paper-dim);
+}
+
+.feature-list__value {
+  font-family: var(--font-mono);
+  color: var(--color-paper);
+}
+
+/* ============================================================
+   Estados
+   ============================================================ */
+
+.state-error {
+  border: 1px solid rgba(229, 72, 77, 0.4);
+  background: var(--color-signal-down-dim);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-signal-down);
+  font-size: 13px;
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .app-main {
+    padding: var(--space-4);
+  }
+  .query-form input {
+    width: 100%;
+  }
+}

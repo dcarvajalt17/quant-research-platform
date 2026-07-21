@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/api/endpoints/predictions.ts","./src/charts/ProbabilityGaugeChart.tsx","./src/components/shared/ConfidenceMeter.tsx","./src/components/shared/DisclaimerBanner.tsx","./src/pages/PredictionsPage.tsx","./src/types/prediction.ts"],"version":"5.9.3"}

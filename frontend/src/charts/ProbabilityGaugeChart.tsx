@@ -1,46 +1,48 @@
 import React from "react";
-import Plot from "react-plotly.js";
 import { ProbabilityDistribution } from "../types/prediction";
+import { ConfidenceMeter } from "../components/shared/ConfidenceMeter";
 
 interface Props {
   distribution: ProbabilityDistribution;
   lowConfidenceWarning: boolean;
 }
 
+const SCENARIOS: { key: keyof ProbabilityDistribution; label: string; modifier: string }[] = [
+  { key: "probUp", label: "Subida", modifier: "up" },
+  { key: "probSideways", label: "Lateral", modifier: "sideways" },
+  { key: "probDown", label: "Bajada", modifier: "down" },
+];
+
 export const ProbabilityGaugeChart: React.FC<Props> = ({ distribution, lowConfidenceWarning }) => {
-  const data: Partial<Plotly.PlotData>[] = [
-    {
-      type: "bar",
-      orientation: "h",
-      x: [distribution.probUp, distribution.probSideways, distribution.probDown],
-      y: ["Subida", "Lateral", "Bajada"],
-      marker: { color: ["#16a34a", "#94a3b8", "#dc2626"] },
-      text: [
-        `${(distribution.probUp * 100).toFixed(1)}%`,
-        `${(distribution.probSideways * 100).toFixed(1)}%`,
-        `${(distribution.probDown * 100).toFixed(1)}%`,
-      ],
-      textposition: "auto",
-    },
-  ];
+  const values = [distribution.probUp, distribution.probDown, distribution.probSideways].sort(
+    (a, b) => b - a
+  );
+  const confidenceMargin = values[0] - values[1];
 
   return (
     <div>
-      <Plot
-        data={data}
-        layout={{
-          title: "Distribución de probabilidad del escenario",
-          xaxis: { range: [0, 1], tickformat: ".0%" },
-          height: 260,
-          margin: { l: 80, r: 20, t: 40, b: 40 },
-        }}
-        config={{ displayModeBar: false, responsive: true }}
-        style={{ width: "100%" }}
-      />
+      {SCENARIOS.map(({ key, label, modifier }) => {
+        const value = distribution[key];
+        return (
+          <div className="scenario-row" key={key}>
+            <span className="scenario-row__label">{label}</span>
+            <div className="scenario-row__track">
+              <div
+                className={`scenario-row__fill scenario-row__fill--${modifier}`}
+                style={{ width: `${Math.max(value * 100, 1)}%` }}
+              />
+            </div>
+            <span className="scenario-row__value mono">{(value * 100).toFixed(1)}%</span>
+          </div>
+        );
+      })}
+
+      <ConfidenceMeter confidenceMargin={confidenceMargin} />
+
       {lowConfidenceWarning && (
-        <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", color: "#b45309" }}>
-          ⚠️ El modelo no muestra un escenario dominante claro. La diferencia entre
-          probabilidades es baja — interpretar con cautela adicional.
+        <p className="confidence-warning">
+          <span aria-hidden>⚠</span>
+          El modelo no muestra un escenario dominante claro — interpretar con cautela adicional.
         </p>
       )}
     </div>
