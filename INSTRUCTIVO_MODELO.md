@@ -158,14 +158,18 @@ campeón** — es preferible no predecir a predecir con algo no validado.
 | Componente | Estado |
 |---|---|
 | Feature engineering (indicadores técnicos) | ✅ Real, calculado matemáticamente |
-| 7 modelos (XGBoost/LightGBM/CatBoost/RF/LSTM/GRU/Transformer) | ✅ Implementados, probados (85 tests) |
+| 7 modelos (XGBoost/LightGBM/CatBoost/RF/LSTM/GRU/Transformer) | ✅ Implementados, probados |
+| Ensembles (Voting/Stacking) | ✅ Implementados, con protección explícita contra fuga de información en Stacking (meta-modelo entrenado sobre probabilidades out-of-fold) |
 | Predicción probabilística + SHAP + intervalo de confianza | ✅ Funcional end-to-end |
+| Walk-forward validation + detección de overfitting + selección automática de campeón | ✅ Conectado (`TrainMultiModelUseCase`) — rechaza explícitamente si ningún modelo pasa el criterio |
 | Backtesting (Backtrader + gestión de riesgo + métricas) | ✅ Funcional, probado |
 | Datos reales de mercado (yfinance) | ✅ Adapter implementado |
-| Walk-forward validation / selección de campeón automática | ⚙️ Diseñado, pendiente de conectar al flujo de entrenamiento |
-| Persistencia en Postgres / MLflow | ⚙️ Esquema listo, aún corre en memoria |
-| Paper trading en vivo | ⚙️ Diseñado, no implementado aún |
-| Ensembles (Voting/Stacking) | ⚙️ Diseñado, no implementado aún |
+| Persistencia en Postgres | ✅ Metadata de modelos y predicciones persisten realmente (probado con Postgres real, sobrevive a instancias nuevas del repositorio) |
+| Artefactos de modelo (pesos entrenados) en MLflow | ⚙️ Aún en cache de proceso — el `mlflow_run_id` ya se guarda en Postgres, listo para esa integración |
+| Paper trading | ✅ Motor de simulación barra-a-barra, mismo `RiskEngine` que backtesting, ciclo de vida completo (start/stop) probado |
+| Orquestación en producción (Celery, WebSockets en vivo) | ⚙️ Diseñado, no implementado — hoy se invoca de forma síncrona/directa |
+
+**Nota honesta sobre Postgres:** la metadata (qué modelo es campeón, sus métricas de validación) y las predicciones sí persisten de verdad — verificado con consultas SQL directas, no solo con el código de la aplicación. Lo que todavía no sobrevive un reinicio del proceso es el objeto del modelo entrenado en sí (sus pesos); eso requiere conectar MLflow como registro de artefactos, que es la pieza más directa que falta.
 
 ---
 

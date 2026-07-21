@@ -21,17 +21,23 @@ dashboard, despliegue y escalabilidad).
 - Arquitectura hexagonal completa (`core` / `application` / `infrastructure` / `api`)
 - Value objects y entidades de dominio con sus reglas de negocio (con tests unitarios)
 - Feature engineering real (RSI, MACD, ADX, EMA, SMA, Bollinger, VWAP, ATR, momentum, volatilidad)
-- Modelo XGBoost con explicabilidad SHAP, walk-forward validation, detección de overfitting
+- 7 modelos (XGBoost, LightGBM, CatBoost, Random Forest, LSTM, GRU, Transformer) intercambiables detrás de la misma interfaz `BaseModel`
+- Ensembles Voting y Stacking, con protección explícita contra fuga de información
+- Walk-forward validation + detección de overfitting + selección automática de modelo campeón (`TrainMultiModelUseCase`)
 - Motor de gestión de riesgo (`RiskEngine`) compartido entre backtesting y paper trading
-- Endpoint `POST /api/v1/predictions` funcionando de punta a punta (probado con curl)
+- Backtesting completo con Backtrader + métricas estándar (Sharpe, Sortino, Calmar, drawdown, etc.)
+- Paper trading: motor de simulación barra-a-barra con ciclo de vida completo (start/stop)
+- Persistencia real en Postgres (metadata de modelos y predicciones, verificado con SQL directo)
+- Endpoint `POST /api/v1/predictions` funcionando de punta a punta, con datos sintéticos o reales (yfinance)
 - Esquema completo de base de datos (TimescaleDB) listo para desplegar
 - `docker-compose` funcional (Postgres + Redis + API + dashboard)
-- Frontend React/TS con el flujo de predicción conectado a la API real
+- Frontend React/TS con identidad visual propia, conectado a la API real
 
-**Lo que queda como siguiente iteración** (estructura ya prevista en el diseño,
-pendiente de implementación): LightGBM, CatBoost, Random Forest, LSTM/GRU/Transformer,
-Prophet, ensembles, Optuna tuning end-to-end, motor de backtesting Backtrader/VectorBT,
-paper trading en vivo, MLflow registry, drift detection en producción, resto de routers.
+**Lo que queda como siguiente iteración:**
+- Integración con MLflow para persistir los artefactos de modelo (pesos entrenados), no solo su metadata
+- Orquestación en producción vía Celery (entrenamiento y paper trading periódico, hoy se invocan de forma directa)
+- WebSockets para predicciones y paper trading en tiempo real en el dashboard
+- Endpoints REST para paper trading y entrenamiento multi-modelo (los use cases ya existen y están probados; falta exponerlos vía API)
 
 ## Arranque rápido (desarrollo local, sin Docker)
 
